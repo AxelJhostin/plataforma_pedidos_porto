@@ -1,4 +1,5 @@
 import express, {Request, Response} from "express";
+import { iniciarGrpc } from "./grpc";
 
 const PORT = Number(process.env.PORT ?? 3001);
 const RETARDO_MS = Number(process.env.RETARDO_MS ?? 1000);
@@ -52,3 +53,5 @@ app.get("/stock/:sku", async (req: Request<{sku: string}>, res: Response)=> {
 app.listen(PORT, () => {
     console.log(`servicio inventario escuchando en puerto ${PORT} retraso ${RETARDO_MS} ms`);
 })
+
+iniciarGrpc(stock,RETARDO_MS);

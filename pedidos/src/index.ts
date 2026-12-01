@@ -1,4 +1,6 @@
 import express, {Request, Response} from 'express';
+import * as grpc from "@grpc/grpc-js";
+import {reservar, HTTP_DE} from "./grpc";
 import {randomUUID} from "node:crypto";
 import {medirLatencia, resumenMetricas} from "./metricas";
 import {contarPrimosEnWorker} from "./worker-reporte";
@@ -98,21 +100,7 @@ app.post("/pedidos", async(req: Request, res: Response)=>{
 
     const inicio = performance.now();
     try{
-        const r = await fetch(INVENTARIO_URL + "/stock/" + encodeURIComponent(sku) + "/reservar", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({cantidad}),
-            signal: AbortSignal.timeout(TIMEOUT)
-        });
-        if(r.status === 404){
-            res.status(404).json({error: "sku no encontrado en inventario "+ sku});
-        return;
-        }
-        if(r.status === 409){
-            res.status(409).json(await r.json());
-            return;
-        }
-        if (!r.ok) throw new Error(`Inventario respondió HTTP ${r.status}`);
+        await reservar(sku, cantidad, TIMEOUT);
         const pedido: Pedido = {
             id: randomUUID(),
             sku,
@@ -124,12 +112,11 @@ app.post("/pedidos", async(req: Request, res: Response)=>{
         res.status(201).json(pedido);
     }catch(error){
         const durancionMS = Math.round(performance.now() - inicio);
-        const e=error as Error & {cause?: {code?: string}};
-        const motivo =e.name === "TimeoutError"
-        ? "Inventario no respondio en "+ TIMEOUT + "ms"
-        : "no se pudo conectar con inventario "+ (e.cause?.code ?? e.message);
-        console.error("error al crear pedido", motivo)
-        res.status(503).json({error:"inventario no disponible", motivo, durancionMS});
+        const e = error as grpc.ServiceError;
+        const estado = HTTP_DE[e.code] ?? 500;
+        const motivo = e.details ?? e.message;
+        console.error("error al crear pedido", motivo);
+        res.status(estado).json({error: motivo, motivo, durancionMS});
 
     }
 });

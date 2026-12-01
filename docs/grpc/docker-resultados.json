@@ -1,0 +1,189 @@
+[
+  {
+    "ruta": "/health",
+    "estado": 200,
+    "ms": 28,
+    "respuesta": {
+      "status": "ok",
+      "servicio": "inventario"
+    }
+  },
+  {
+    "ruta": "/health/ready",
+    "estado": 200,
+    "ms": 55,
+    "respuesta": {
+      "status": "listo",
+      "inventario": "ok",
+      "ms": 42
+    }
+  },
+  {
+    "ruta": "/pedidos",
+    "estado": 201,
+    "ms": 1057,
+    "respuesta": {
+      "id": "39d2dece-c9a9-406f-b0a0-308201a08a99",
+      "sku": "MOUSE-USB",
+      "cantidad": 30,
+      "creadoEn": "2026-12-01T00:35:15.140Z"
+    }
+  },
+  {
+    "ruta": "/pedidos",
+    "estado": 409,
+    "ms": 1015,
+    "respuesta": {
+      "error": "no hay stock suficiente para sku MOUSE-USB",
+      "motivo": "no hay stock suficiente para sku MOUSE-USB",
+      "durancionMS": 1009
+    }
+  },
+  {
+    "ruta": "/stock/MOUSE-USB",
+    "estado": 200,
+    "ms": 1008,
+    "respuesta": {
+      "sku": "MOUSE-USB",
+      "disponible": 10
+    }
+  },
+  {
+    "ruta": "/pedidos",
+    "estado": 400,
+    "ms": 6,
+    "respuesta": {
+      "error": "sku y cantidad son requeridos"
+    }
+  },
+  {
+    "ruta": "/pedidos",
+    "estado": 404,
+    "ms": 1015,
+    "respuesta": {
+      "error": "sku no encontrado TABLET-10",
+      "motivo": "sku no encontrado TABLET-10",
+      "durancionMS": 1009
+    }
+  },
+  {
+    "ruta": "/pedidos",
+    "estado": 400,
+    "ms": 5,
+    "respuesta": {
+      "error": "sku y cantidad son requeridos"
+    }
+  },
+  {
+    "ruta": "/reporte/worker?n=100",
+    "estado": 200,
+    "ms": 55,
+    "respuesta": {
+      "n": 100,
+      "primos": 25,
+      "modo": "worker"
+    }
+  },
+  {
+    "ruta": "/reporte/pool?n=100",
+    "estado": 200,
+    "ms": 39,
+    "respuesta": {
+      "n": 100,
+      "primos": 25,
+      "modo": "pool"
+    }
+  },
+  {
+    "ruta": "/reporte/bloqueante",
+    "estado": 200,
+    "ms": 3005,
+    "respuesta": {
+      "reporte": "completado"
+    }
+  },
+  {
+    "ruta": "/health",
+    "estado": 200,
+    "ms": 2805,
+    "respuesta": {
+      "status": "ok",
+      "servicio": "pedidos"
+    }
+  },
+  {
+    "ruta": "/metricas",
+    "estado": 200,
+    "ms": 3,
+    "respuesta": {
+      "umbralLentaMs": 1000,
+      "bucle": {
+        "p50Ms": 11,
+        "p99Ms": 13,
+        "maxMs": 3005
+      },
+      "nucleos": 10,
+      "rutas": [
+        {
+          "ruta": "GET /health/ready",
+          "peticiones": 1,
+          "promedioMs": 47.2453749999986,
+          "maxMs": 47.2453749999986,
+          "lentas": 0
+        },
+        {
+          "ruta": "POST /pedidos",
+          "peticiones": 5,
+          "promedioMs": 613.608516799999,
+          "maxMs": 1044.266917999994,
+          "lentas": 3
+        },
+        {
+          "ruta": "GET /reporte/worker",
+          "peticiones": 1,
+          "promedioMs": 52.16862499999115,
+          "maxMs": 52.16862499999115,
+          "lentas": 0
+        },
+        {
+          "ruta": "GET /reporte/pool",
+          "peticiones": 1,
+          "promedioMs": 36.03208299999824,
+          "maxMs": 36.03208299999824,
+          "lentas": 0
+        },
+        {
+          "ruta": "GET /reporte/bloqueante",
+          "peticiones": 1,
+          "promedioMs": 3002.468209999992,
+          "maxMs": 3002.468209999992,
+          "lentas": 1
+        },
+        {
+          "ruta": "GET /health",
+          "peticiones": 1,
+          "promedioMs": 0.46279199999116827,
+          "maxMs": 0.46279199999116827,
+          "lentas": 0
+        }
+      ],
+      "pool": {
+        "maxTrabajadores": 10,
+        "activos": 0,
+        "enCola": 0,
+        "maxCola": 20,
+        "rechazadas": 0
+      }
+    }
+  },
+  {
+    "ruta": "/stock/Teclado-ES/reservar",
+    "estado": 200,
+    "ms": 1017,
+    "respuesta": {
+      "sku": "Teclado-ES",
+      "reservado": 1,
+      "restante": 11
+    }
+  }
+]

@@ -3,11 +3,15 @@ services:
     build: ./inventario
     ports:
       - "3001:3001"
+      - "50051:50051"
+    environment:
+      RETARDO_MS: ${RETARDO_MS:-1000}
   pedidos:
     build: ./pedidos
     ports:
       - "3000:3000"
     environment:
       INVENTARIO_URL: http://inventario:3001
+      INVENTARIO_GRPC: inventario:50051
     depends_on:
       - inventario

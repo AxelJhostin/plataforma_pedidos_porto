@@ -1,4 +1,4 @@
-// Interceptor que mide cada petición.
+// Mide desde que entra la petición hasta que termina la respuesta.
 import { Request, Response, NextFunction } from "express";
 import { monitorEventLoopDelay } from "node:perf_hooks";
 import { availableParallelism } from "node:os";

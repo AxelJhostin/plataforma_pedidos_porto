@@ -29,7 +29,7 @@ app.get("/metricas", (_req: Request, res: Response) => {
 app.get("/reporte/bloqueante", (_req: Request, res: Response) => {
     const hasta = performance.now() + 3000;
     while (performance.now() < hasta) {
-        // Simula el cálculo pesado de la práctica guiada en el hilo principal.
+        // Ocupa el hilo principal durante 3 segundos.
     }
     res.json({reporte: "completado"});
 });
